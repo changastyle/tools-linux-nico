@@ -51,6 +51,23 @@ Cambia el panel inferior de Cinnamon para mostrar **cada ventana como un botón 
 
 El cambio se aplica al instante, sin reiniciar Cinnamon.
 
+### `crear-icono-escritorio.sh`
+
+Crea un **icono lanzador en el Escritorio** de forma interactiva a partir de la ruta de un ejecutable, buscando automáticamente un icono apropiado.
+
+```bash
+./crear-icono-escritorio.sh                              # interactivo
+./crear-icono-escritorio.sh /ruta/al/ejecutable          # con argumento
+```
+
+Qué hace:
+
+- Pide la ruta del ejecutable (o la toma como argumento)
+- Propone un nombre para el lanzador
+- Busca iconos candidatos: primero los que coinciden con el nombre del programa (en el paquete y en los temas de iconos), luego iconos genéricos del paquete. Elegís de una lista, ingresás una ruta manual o usás el genérico
+- Crea el `.desktop` en el Escritorio con permisos y flag de confianza para que sea lanzable
+- Opcionalmente lo agrega también al menú de aplicaciones
+
 ### `git-interactive-setup.sh`
 
 Configura Git de forma **interactiva** — ideal si nunca te acuerdas de los comandos `git config`.
