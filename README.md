@@ -32,9 +32,7 @@ Qué hace:
 
 - Autodetecta `devin-desktop` en rutas comunes (`~/Escritorio`, `~/Desktop`, `~/Devin`, `/opt`) o acepta la ruta como argumento
 - Instala el icono `devin.svg` en el tema hicolor
-- Crea dos acciones de Nemo:
-  - **Abrir en Devin** → click derecho sobre una carpeta
-  - **Abrir Devin aquí** → click derecho en espacio vacío dentro de una carpeta
+- Crea la acción de Nemo **Abrir en Devin** → click derecho sobre una carpeta
 - Crea el comando `devin` en `~/.local/bin` (ej: `devin .` abre la carpeta actual)
 - Reinicia Nemo para aplicar los cambios
 
@@ -66,7 +64,32 @@ Qué hace:
 - Propone un nombre para el lanzador
 - Busca iconos candidatos: primero los que coinciden con el nombre del programa (en el paquete y en los temas de iconos), luego iconos genéricos del paquete. Elegís de una lista, ingresás una ruta manual o usás el genérico
 - Crea el `.desktop` en el Escritorio con permisos y flag de confianza para que sea lanzable
-- Opcionalmente lo agrega también al menú de aplicaciones
+- Pregunta dónde instalarlo: solo Escritorio, menú de aplicaciones (tu usuario, `~/.local/share/applications`) o todo el sistema (`/usr/share/applications`, requiere sudo)
+
+### `only-agregar-app-al-sistema.sh`
+
+Agrega un archivo `.desktop` existente al **menú de aplicaciones** — no crea el lanzador, solo lo registra.
+
+```bash
+./only-agregar-app-al-sistema.sh                        # interactivo (lista los .desktop del Escritorio)
+./only-agregar-app-al-sistema.sh /ruta/al/app.desktop   # con argumento
+```
+
+- Sin argumentos, lista los `.desktop` que haya en el Escritorio para elegir
+- Pregunta el alcance: solo tu usuario (`~/.local/share/applications`) o todos los usuarios (`/usr/share/applications`, requiere sudo)
+- Valida que el archivo tenga `[Desktop Entry]` antes de instalarlo
+
+### `snap-tienda-apps-ubuntu-en-mint.sh`
+
+Instala **GNOME Software** (la tienda de aplicaciones de Ubuntu) en Linux Mint, que no la trae por defecto — Mint usa su propio gestor (`mintinstall`).
+
+```bash
+./snap-tienda-apps-ubuntu-en-mint.sh
+```
+
+Pregunta si quieres agregar soporte **Flatpak** (por defecto sí) e instala todo con apt.
+
+> Requiere sudo — te pedirá la contraseña.
 
 ### `git-interactive-setup.sh`
 

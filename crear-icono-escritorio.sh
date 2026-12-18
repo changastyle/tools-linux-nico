@@ -140,12 +140,27 @@ echo "Icono creado: $file"
 
 # --- 6. Opcional: tambien al menu de aplicaciones ------------------------------
 
-read -rp "Agregarlo tambien al menu de aplicaciones? [S/n]: " menu
-if [ "${menu:-s}" != "n" ] && [ "${menu:-s}" != "N" ]; then
-	mkdir -p "$HOME/.local/share/applications"
-	cp "$file" "$HOME/.local/share/applications/$slug.desktop"
-	update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
-	echo "Agregado al menu (buscalo como '$name')."
-fi
+echo
+echo "Donde queres que aparezca?"
+echo "  1) Solo el Escritorio"
+echo "  2) Escritorio + menu de aplicaciones (tu usuario)"
+echo "  3) Escritorio + menu de aplicaciones (todos los usuarios, requiere sudo)"
+read -rp "Opcion [2]: " where
+where="${where:-2}"
+
+case "$where" in
+	3)
+		sudo cp "$file" "/usr/share/applications/$slug.desktop"
+		sudo update-desktop-database /usr/share/applications 2>/dev/null || true
+		echo "Agregado al menu para todos los usuarios."
+		;;
+	1 | n | N | no) ;;
+	*)
+		mkdir -p "$HOME/.local/share/applications"
+		cp "$file" "$HOME/.local/share/applications/$slug.desktop"
+		update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+		echo "Agregado al menu (buscalo como '$name')."
+		;;
+esac
 
 echo "Listo. El icono ya esta en tu Escritorio."

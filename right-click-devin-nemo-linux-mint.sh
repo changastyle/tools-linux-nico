@@ -8,7 +8,6 @@
 #
 # Crea:
 #   ~/.local/share/nemo/actions/devin-folder.nemo_action  -> click derecho sobre una carpeta
-#   ~/.local/share/nemo/actions/devin-aqui.nemo_action    -> click derecho en espacio vacio
 #   ~/.local/share/icons/hicolor/scalable/apps/devin.svg  -> icono del menu
 #   ~/.local/bin/devin                                    -> comando de terminal (devin .)
 #
@@ -75,15 +74,8 @@ Selection=any
 Extensions=dir;
 EOF
 
-cat > "$ACTIONS_DIR/devin-aqui.nemo_action" <<EOF
-[Nemo Action]
-Name=Abrir Devin aquí
-Comment=Abre la carpeta actual en Devin
-Exec=$DEVIN_LAUNCHER %P
-Icon-Name=$ICON_NAME
-Selection=none
-Extensions=dir;
-EOF
+# limpiar la accion del fondo de carpeta si quedo de una instalacion anterior
+rm -f "$ACTIONS_DIR/devin-aqui.nemo_action"
 
 echo "Acciones creadas en $ACTIONS_DIR"
 
