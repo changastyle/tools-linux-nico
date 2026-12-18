@@ -91,6 +91,36 @@ Pregunta si quieres agregar soporte **Flatpak** (por defecto sí) e instala todo
 
 > Requiere sudo — te pedirá la contraseña.
 
+### `web-como-app.sh`
+
+Convierte **cualquier sitio web en una app**: lanzador que abre la web en modo aplicación del navegador (ventana propia, sin barras), con su favicon en el menú.
+
+```bash
+./web-como-app.sh                              # interactivo
+./web-como-app.sh https://chatgpt.com          # con URL
+./web-como-app.sh https://chatgpt.com ChatGPT  # con URL y nombre
+```
+
+- Agrega `https://` si falta; propone un nombre a partir del dominio
+- Detecta un navegador compatible con modo `--app` (Brave, Chrome, Chromium, Edge); fallback a `xdg-open`
+- Descarga el favicon del sitio a `~/.local/share/icons/`
+- Pregunta si instalarla para tu usuario o todo el sistema, y si querés icono en el Escritorio
+
+### `gemini-app-linux-mint.sh`
+
+Instala **Google Gemini como app** — un lanzador que abre `gemini.google.com` en modo aplicación del navegador (ventana propia, sin barras), con icono en el menú.
+
+```bash
+./gemini-app-linux-mint.sh
+```
+
+- Detecta automáticamente un navegador compatible con modo `--app` (Brave, Chrome, Chromium, Edge); si no hay, usa el navegador por defecto como fallback
+- Descarga el icono de Gemini a `~/.local/share/icons/gemini.png`
+- Crea el `.desktop` en `~/.local/share/applications` → aparece en el menú como "Gemini"
+- Opcionalmente crea un icono en el Escritorio
+
+> Para anclarla al panel: abrila y click derecho en su botón del panel → *Anclar*, o desde el menú click derecho → *Añadir al panel*.
+
 ### `git-interactive-setup.sh`
 
 Configura Git de forma **interactiva** — ideal si nunca te acuerdas de los comandos `git config`.
