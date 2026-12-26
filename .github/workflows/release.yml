@@ -1,5 +1,8 @@
 name: Release AppImage
 
+permissions:
+  contents: write
+
 on:
   push:
     tags:
