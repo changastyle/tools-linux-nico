@@ -31,6 +31,20 @@ if [ "${flatpak:-s}" != "n" ] && [ "${flatpak:-s}" != "N" ]; then
 	PKGS+=(gnome-software-plugin-flatpak flatpak)
 fi
 
+read -rp "Agregar soporte Snap? [S/n]: " snap
+if [ "${snap:-s}" != "n" ] && [ "${snap:-s}" != "N" ]; then
+	# Linux Mint bloquea snapd con un pin negativo de apt; hay que
+	# quitar ese archivo antes de poder instalarlo.
+	NOSNAP=/etc/apt/preferences.d/nosnap.pref
+	if [ -f "$NOSNAP" ]; then
+		echo
+		echo "Quitando el bloqueo de snap de Linux Mint ($NOSNAP)..."
+		sudo mv "$NOSNAP" "$NOSNAP.bak"
+		echo "(backup en $NOSNAP.bak — restaurarlo revierte el bloqueo)"
+	fi
+	PKGS+=(snapd gnome-software-plugin-snap)
+fi
+
 echo
 echo "Instalando: ${PKGS[*]}"
 sudo apt update
@@ -42,3 +56,9 @@ echo "  Instalacion completa"
 echo "======================================="
 echo
 echo "Busca 'Software' en el menu de aplicaciones (icono de bolsa)."
+if command -v snap >/dev/null 2>&1; then
+	echo
+	echo "Snap instalado. Nota: para que /snap/bin quede en el PATH"
+	echo "hay que cerrar y reabrir la sesion (una sola vez)."
+	echo "Probalo con: snap install hello-world"
+fi
