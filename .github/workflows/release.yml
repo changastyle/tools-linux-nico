@@ -1,0 +1,41 @@
+name: Release AppImage
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar AppDir
+        run: |
+          mkdir -p AppDir/usr/bin
+          cp packaging/AppRun AppDir/AppRun
+          cp packaging/linux-tools-nico.desktop AppDir/
+          cp packaging/linux-tools-nico.png AppDir/
+          cp *.sh *.py AppDir/usr/bin/ 2>/dev/null || cp *.sh AppDir/usr/bin/
+          chmod +x AppDir/usr/bin/*.sh AppDir/usr/bin/*.py 2>/dev/null || true
+          ls -R AppDir
+
+      - name: Descargar appimagetool
+        run: |
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
+
+      - name: Generar AppImage
+        run: |
+          ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "Linux-Tools-Nico-x86_64.AppImage"
+          ls -la *.AppImage
+
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Linux-Tools-Nico-x86_64.AppImage
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
