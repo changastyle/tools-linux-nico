@@ -121,6 +121,25 @@ Instala **Google Gemini como app** — un lanzador que abre `gemini.google.com` 
 
 > Para anclarla al panel: abrila y click derecho en su botón del panel → *Anclar*, o desde el menú click derecho → *Añadir al panel*.
 
+### `nemo-git-status.sh`
+
+Muestra el **estado git de cada archivo/carpeta en Nemo** con emblems (íconos superpuestos), estilo TortoiseGit:
+
+| Emblem | Significa |
+| --- | --- |
+| Círculo verde con tilde | Trackeado y sin cambios (todo subido) |
+| Círculo naranja con flecha | Cualquier cosa no subida: cambios, archivos sin agregar (untracked) o commits sin push |
+| Círculo gris oscuro con `−` | Ignorado por `.gitignore` |
+
+```bash
+./nemo-git-status.sh           # instalar
+./nemo-git-status.sh --remove  # desinstalar
+```
+
+- Instala una extensión de `python-nemo` en `~/.local/share/nemo-python/extensions/` y los SVG de los emblems en el tema hicolor
+- Los emblems se actualizan al refrescar la vista (F5) o re-entrar a la carpeta
+- Requiere `python-nemo` y `git` (los instala si faltan)
+
 ### `git-interactive-setup.sh`
 
 Configura Git de forma **interactiva** — ideal si nunca te acuerdas de los comandos `git config`.
