@@ -32,13 +32,19 @@ jobs:
 
       - name: Generar AppImage
         run: |
-          ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "Linux-Tools-Nico-x86_64.AppImage"
+          VER="${GITHUB_REF_NAME#v}"
+          DMY="$(date +'%d-%m-%Y')"
+          RELNAME="tools-linux-nico-${DMY}-v-${VER}"
+          echo "relname=$RELNAME" >> "$GITHUB_OUTPUT"
+          ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "${RELNAME}.AppImage"
           ls -la *.AppImage
+        id: appimg
 
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          files: Linux-Tools-Nico-x86_64.AppImage
+          name: ${{ steps.appimg.outputs.relname }}
+          files: ${{ steps.appimg.outputs.relname }}.AppImage
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -140,6 +140,29 @@ Muestra el **estado git de cada archivo/carpeta en Nemo** con emblems (íconos s
 - Los emblems se actualizan al refrescar la vista (F5) o re-entrar a la carpeta
 - Requiere `python-nemo` y `git` (los instala si faltan)
 
+### `autostart-servicio-siempre-activo.sh`
+
+Hace que cualquier app (un tray icon, un demonio, un script) **arranque sola con la sesión y se reinicie si crashea**, vía servicio de usuario de systemd.
+
+```bash
+./autostart-servicio-siempre-activo.sh                    # interactivo
+./autostart-servicio-siempre-activo.sh "comando" "nombre" # directo
+./autostart-servicio-siempre-activo.sh --remove nombre    # desinstalar
+```
+
+- Crea `~/.config/systemd/user/<nombre>.service` con `Restart=on-failure` y `RestartSec=5`
+- `WantedBy=graphical-session.target` → arranca al loguearte, se detiene al cerrar sesión
+- `on-failure` en vez de `always`: solo relanza ante crash — si la cerrás a propósito (o detecta instancia duplicada y sale limpia), no vuelve a abrirse en loop
+- Exporta `DISPLAY`/`XAUTHORITY` para apps con GUI/tray
+
+Gestión:
+
+```bash
+systemctl --user status nombre    # estado
+systemctl --user restart nombre   # reiniciar
+journalctl --user -u nombre -f    # logs en vivo
+```
+
 ### `git-interactive-setup.sh`
 
 Configura Git de forma **interactiva** — ideal si nunca te acuerdas de los comandos `git config`.
