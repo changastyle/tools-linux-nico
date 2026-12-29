@@ -157,3 +157,39 @@ Pregunta paso a paso:
 - Guardado de credenciales HTTPS: no guardar / cache 15 min / guardar en disco
 
 Muestra la configuración actual al inicio, conserva los valores existentes con Enter, e imprime el resumen final.
+
+### `quickactions.py` (+ editor grafico y daemon)
+
+Sistema de **acciones rapidas**: gestos de touchpad y hotkeys de teclado configurables, con editor grafico.
+
+```bash
+./quickactions.py edit      # editor grafico (tambien desde el tray: "Gestos y hotkeys...")
+./quickactions.py daemon    # daemon de gestos (arranca solo con la sesion)
+./quickactions.py run <id>  # ejecuta una accion (lo invocan los hotkeys)
+```
+
+Cada accion combina:
+
+- **Disparador**: hotkey de teclado (ej: Ctrl+Alt+M) o gesto de touchpad (swipe de 3 o 4 dedos en cualquier direccion)
+- **Accion**: escribir texto (ej: tu email), ejecutar un comando, o cambiar de escritorio
+
+Requisitos:
+
+- Gestos: `libinput-tools` + usuario en grupo `input` (lo instala `touchpad-gestures-install.sh`)
+- Escribir texto: `xdotool`
+- Hotkeys: ninguno — se registran como custom keybindings nativos de Cinnamon (visibles en *Teclado → Atajos → Custom Shortcuts*)
+
+La config se guarda en `~/.config/linux-tools/quickactions.json`. Si no hay gestos configurados, el daemon usa el comportamiento por defecto: swipe de 3 dedos horizontal = cambiar de escritorio.
+
+### `tray-tools.py`
+
+Icono en el system tray (un destornillador) con menu para ejecutar todos los scripts graficamente y abrir el editor de acciones rapidas. Usa `XApp.StatusIcon`, funciona en X11 y Wayland. Arranca solo con la sesion (autostart en `~/.config/autostart/linux-tools-tray.desktop`).
+
+### `touchpad-gestures.py` / `touchpad-gestures-install.sh`
+
+El instalador de gestos del touchpad. `touchpad-gestures.py` ahora es un wrapper del daemon de `quickactions.py`, se mantiene por compatibilidad.
+
+```bash
+./touchpad-gestures-install.sh            # instalar (requiere sudo)
+./touchpad-gestures-install.sh --remove   # desinstalar
+```

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Linux Tools Nico
+Comment=Tray de herramientas, gestos de touchpad y hotkeys para Linux Mint
+Exec=AppRun
+Icon=linux-tools-nico
+Categories=Utility;
